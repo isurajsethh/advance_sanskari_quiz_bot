@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: advance-sanskari-quiz-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: OWNER_USERNAME
+        value: "@isurajsethh"
+      - key: BRAND_NAME
+        value: "Mr.Sanskari"
+      - key: STORAGE_CHANNEL_ID
+        value: "0"
+      - key: PORT
+        value: "10000"
